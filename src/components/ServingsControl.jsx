@@ -1,3 +1,4 @@
+import React from 'react'
 import './ServingsControl.css'
 
 function ServingsControl({ currentServings, baseServings, onIncrease, onDecrease }) {
@@ -31,5 +32,4 @@ function ServingsControl({ currentServings, baseServings, onIncrease, onDecrease
   )
 }
 
-export default ServingsControl
-
+export default React.memo(ServingsControl)

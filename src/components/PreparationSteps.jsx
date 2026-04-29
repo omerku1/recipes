@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import './PreparationSteps.css'
 
 function PreparationSteps({ stages, cookingMode = false }) {
   const [completedSteps, setCompletedSteps] = useState({})
 
-  const toggleStep = (index) => {
+  const toggleStep = useCallback((index) => {
     setCompletedSteps((prev) => ({
       ...prev,
       [index]: !prev[index],
     }))
-  }
+  }, [])
 
   return (
     <div className={`preparation-steps ${cookingMode ? 'cooking-mode' : ''}`}>
@@ -33,5 +33,4 @@ function PreparationSteps({ stages, cookingMode = false }) {
   )
 }
 
-export default PreparationSteps
-
+export default React.memo(PreparationSteps)

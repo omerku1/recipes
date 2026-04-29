@@ -28,7 +28,7 @@ function RecipePage() {
         <div className="error-content">
           <h2>מתכון לא נמצא</h2>
           <p>המתכון שחיפשת לא קיים.</p>
-          <Link to="/" className="back-link">→ חזרה למתכונים</Link>
+          <Link to="/" className="back-link">← חזרה למתכונים</Link>
         </div>
       </div>
     )
@@ -55,7 +55,7 @@ function RecipePage() {
     <div className={`recipe-page ${cookingMode ? 'cooking-mode' : ''}`}>
       {!cookingMode && (
         <div className="recipe-header">
-          <Link to="/" className="back-link">→ חזרה למתכונים</Link>
+          <Link to="/" className="back-link">← חזרה למתכונים</Link>
         </div>
       )}
 

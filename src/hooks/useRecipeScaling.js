@@ -1,37 +1,37 @@
-import { useState, useEffect } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { scaleRecipe } from '../utils/servingsCalculator'
 
-// Custom hook for managing recipe scaling
 export const useRecipeScaling = (recipe) => {
   const [currentServings, setCurrentServings] = useState(recipe?.baseServings || 1)
-  const [scaledRecipe, setScaledRecipe] = useState(recipe)
 
-  useEffect(() => {
-    if (recipe) {
-      setCurrentServings(recipe.baseServings)
+  // Reset servings when recipe changes
+  const recipeId = recipe?.id
+  const baseServings = recipe?.baseServings
+  useMemo(() => {
+    if (baseServings != null) {
+      setCurrentServings(baseServings)
     }
-  }, [recipe])
+  }, [recipeId, baseServings])
 
-  useEffect(() => {
-    if (recipe) {
-      const scaled = scaleRecipe(recipe, currentServings)
-      setScaledRecipe(scaled)
-    }
+  // Derive scaled recipe synchronously — no extra render cycle
+  const scaledRecipe = useMemo(() => {
+    if (!recipe) return recipe
+    return scaleRecipe(recipe, currentServings)
   }, [recipe, currentServings])
 
-  const increaseServings = () => {
+  const increaseServings = useCallback(() => {
     setCurrentServings((prev) => prev + 1)
-  }
+  }, [])
 
-  const decreaseServings = () => {
+  const decreaseServings = useCallback(() => {
     setCurrentServings((prev) => (prev > 1 ? prev - 1 : 1))
-  }
+  }, [])
 
-  const setServings = (servings) => {
+  const setServings = useCallback((servings) => {
     if (servings >= 1) {
       setCurrentServings(servings)
     }
-  }
+  }, [])
 
   return {
     currentServings,
@@ -41,4 +41,3 @@ export const useRecipeScaling = (recipe) => {
     setServings,
   }
 }
-

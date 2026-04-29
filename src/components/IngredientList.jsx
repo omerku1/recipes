@@ -1,16 +1,16 @@
-import { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import { formatIngredient } from '../utils/servingsCalculator'
 import './IngredientList.css'
 
 function IngredientList({ ingredients, cookingMode = false }) {
   const [checkedItems, setCheckedItems] = useState({})
 
-  const toggleIngredient = (index) => {
+  const toggleIngredient = useCallback((index) => {
     setCheckedItems((prev) => ({
       ...prev,
       [index]: !prev[index],
     }))
-  }
+  }, [])
 
   return (
     <div className={`ingredient-list ${cookingMode ? 'cooking-mode' : ''}`}>
@@ -35,5 +35,4 @@ function IngredientList({ ingredients, cookingMode = false }) {
   )
 }
 
-export default IngredientList
-
+export default React.memo(IngredientList)

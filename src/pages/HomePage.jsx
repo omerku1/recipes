@@ -1,7 +1,26 @@
-import { useState } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getAllRecipes, getAllTags, getAllCategories } from '../utils/recipeLoader'
 import './HomePage.css'
+
+const categoryEmojis = {
+  'עוף': '🍗',
+  'בשר': '🥩',
+  'דגים': '🐟',
+  'פסטה': '🍝',
+  'אפייה': '🍪',
+  'קינוחים': '🍰',
+  'סלטים': '🥗',
+  'מרקים': '🍲',
+  'ארוחת בוקר': '🥞',
+  'טבעוני': '🌱',
+  'צמחוני': '🥬',
+  'אורז': '🍚',
+  'לחמים': '🍞',
+  'משקאות': '🥤',
+}
+
+const getCategoryEmoji = (category) => categoryEmojis[category] || '🍽️'
 
 function HomePage() {
   const navigate = useNavigate()
@@ -12,54 +31,57 @@ function HomePage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTags, setSelectedTags] = useState([])
 
-  const toggleTag = (tag) => {
+  const categoryCounts = useMemo(() => {
+    const counts = {}
+    allRecipes.forEach((recipe) => {
+      if (recipe.category) {
+        counts[recipe.category] = (counts[recipe.category] || 0) + 1
+      }
+    })
+    return counts
+  }, [allRecipes])
+
+  const toggleTag = useCallback((tag) => {
     setSelectedTags((prev) => {
       if (prev.includes(tag)) {
         return prev.filter((t) => t !== tag)
       }
       return [...prev, tag]
     })
-  }
+  }, [])
 
-  const handleSearch = () => {
+  const handleSearch = useCallback(() => {
     const params = new URLSearchParams()
     if (searchQuery) params.set('search', searchQuery)
     if (selectedTags.length > 0) params.set('tags', selectedTags.join(','))
     navigate(`/results?${params.toString()}`)
-  }
+  }, [searchQuery, selectedTags, navigate])
 
-  const handleCategoryClick = (category) => {
+  const handleCategoryClick = useCallback((category) => {
     navigate(`/results?category=${encodeURIComponent(category)}`)
-  }
+  }, [navigate])
 
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     setSearchQuery('')
     setSelectedTags([])
-  }
-
-  // Get recipe count for each category
-  const getCategoryCount = (category) => {
-    return allRecipes.filter(recipe => recipe.category === category).length
-  }
+  }, [])
 
   return (
     <div className="home-page">
       <header className="home-header">
-        <h1>מתכונים 🍳</h1>
+        <h1>מתכונים</h1>
+        <p className="subtitle">המתכונים של המשפחה 🍳</p>
       </header>
 
-      {/* Search Area */}
       <div className="search-area">
-        <h2 className="section-title">חיפוש מתכונים</h2>
-
         <div className="search-section">
           <input
             type="search"
             className="search-input"
-            placeholder="חפש מתכונים או מרכיבים..."
+            placeholder="חפש מתכון או מרכיב..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
         </div>
 
@@ -90,31 +112,32 @@ function HomePage() {
         </button>
       </div>
 
-      {/* Categories Area */}
-      <div className="categories-area">
-        <h2 className="section-title">חפש לפי קטגוריה</h2>
-        <div className="categories-grid">
-          {allCategories.map((category) => (
-            <button
-              key={category}
-              className="category-card"
-              onClick={() => handleCategoryClick(category)}
-            >
-              <div className="category-content">
-                <h3 className="category-name">{category}</h3>
-                <p className="category-count">
-                  {getCategoryCount(category)} מתכונים
-                </p>
-              </div>
-            </button>
-          ))}
+      {allCategories.length > 0 && (
+        <div className="categories-area">
+          <h2 className="section-title">קטגוריות</h2>
+          <div className="categories-grid">
+            {allCategories.map((category) => (
+              <button
+                key={category}
+                className="category-card"
+                onClick={() => handleCategoryClick(category)}
+              >
+                <span className="category-icon">{getCategoryEmoji(category)}</span>
+                <div className="category-content">
+                  <h3 className="category-name">{category}</h3>
+                  <p className="category-count">
+                    {categoryCounts[category] || 0} מתכונים
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* View All Recipes Link */}
       <div className="view-all-section">
         <Link to="/results" className="view-all-link">
-          צפה בכל המתכונים ←
+          צפה בכל המתכונים →
         </Link>
       </div>
     </div>
@@ -122,4 +145,3 @@ function HomePage() {
 }
 
 export default HomePage
-

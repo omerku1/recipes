@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getAllRecipes, searchRecipes, filterRecipesByTags, filterRecipesByCategory } from '../utils/recipeLoader'
 import './ResultsPage.css'
@@ -10,22 +11,25 @@ function ResultsPage() {
   const tagsParam = searchParams.get('tags') || ''
   const categoryParam = searchParams.get('category') || ''
 
-  const selectedTags = tagsParam ? tagsParam.split(',') : []
+  const selectedTags = useMemo(() => tagsParam ? tagsParam.split(',') : [], [tagsParam])
 
-  // Apply filters
-  let filteredRecipes = allRecipes
+  const filteredRecipes = useMemo(() => {
+    let result = allRecipes
 
-  if (categoryParam) {
-    filteredRecipes = filterRecipesByCategory(categoryParam, filteredRecipes)
-  }
+    if (categoryParam) {
+      result = filterRecipesByCategory(categoryParam, result)
+    }
 
-  if (searchQuery) {
-    filteredRecipes = searchRecipes(searchQuery, filteredRecipes)
-  }
+    if (searchQuery) {
+      result = searchRecipes(searchQuery, result)
+    }
 
-  if (selectedTags.length > 0) {
-    filteredRecipes = filterRecipesByTags(selectedTags, filteredRecipes)
-  }
+    if (selectedTags.length > 0) {
+      result = filterRecipesByTags(selectedTags, result)
+    }
+
+    return result
+  }, [allRecipes, categoryParam, searchQuery, selectedTags])
 
   // Generate title based on filters
   const getPageTitle = () => {
@@ -41,7 +45,7 @@ function ResultsPage() {
   return (
     <div className="results-page">
       <div className="results-header">
-        <Link to="/" className="back-link">→ חזור לחיפוש</Link>
+        <Link to="/" className="back-link">← חזור לחיפוש</Link>
         <h1 className="results-title">{getPageTitle()}</h1>
 
         {/* Show active filters */}

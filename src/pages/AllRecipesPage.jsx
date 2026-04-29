@@ -16,7 +16,7 @@ function AllRecipesPage() {
   return (
     <div className="all-recipes-page">
       <div className="page-header">
-        <Link to="/" className="back-link">→ חזרה לחיפוש</Link>
+        <Link to="/" className="back-link">← חזרה לחיפוש</Link>
         <h1>כל המתכונים</h1>
       </div>
 

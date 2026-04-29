@@ -3,9 +3,11 @@
 }
 
 .ingredient-list h3 {
+  font-family: 'Heebo', sans-serif;
   margin-bottom: 1rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .ingredients {
@@ -16,76 +18,80 @@
 .ingredients li {
   display: flex;
   align-items: center;
-  padding: 0.75rem;
-  margin-bottom: 0.5rem;
-  background-color: var(--ingredient-bg, #f5f5f5);
-  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.4rem;
+  background-color: var(--surface-2);
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--transition);
   user-select: none;
+  border: 1px solid transparent;
 }
 
 .ingredients li:hover {
-  background-color: var(--ingredient-hover, #e8e8e8);
+  background-color: var(--bg-warm);
+  border-color: var(--border);
 }
 
 .ingredients li.checked {
-  opacity: 0.6;
-  background-color: var(--ingredient-checked, #d4f4dd);
+  opacity: 0.55;
+  background-color: var(--accent-glow);
 }
 
 .ingredients li.checked .ingredient-text {
   text-decoration: line-through;
+  color: var(--text-muted);
 }
 
 .checkbox {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-right: 0.75rem;
+  width: 26px;
+  height: 26px;
+  margin-left: 0.75rem;
   border-radius: 50%;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: bold;
   flex-shrink: 0;
+  border: 2px solid var(--border);
+  color: var(--accent);
+  transition: all var(--transition);
+}
+
+.ingredients li.checked .checkbox {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .ingredient-text {
   flex: 1;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.5;
+  color: var(--text);
 }
 
-/* Cooking Mode Styles */
+/* Cooking Mode */
 .ingredient-list.cooking-mode h3 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   margin-bottom: 1.5rem;
 }
 
 .ingredient-list.cooking-mode .ingredients li {
-  padding: 1.25rem;
-  margin-bottom: 0.75rem;
-  font-size: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
 }
 
 .ingredient-list.cooking-mode .checkbox {
   width: 32px;
   height: 32px;
-  margin-right: 1rem;
-  font-size: 1.25rem;
+  margin-left: 1rem;
+  font-size: 1.1rem;
 }
 
 .ingredient-list.cooking-mode .ingredient-text {
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
-
-@media (prefers-color-scheme: dark) {
-  .ingredients li {
-    --ingredient-bg: #2a2a2a;
-    --ingredient-hover: #333333;
-    --ingredient-checked: #1a4d2e;
-  }
-}
-
